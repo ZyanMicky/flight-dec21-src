@@ -2,7 +2,7 @@
 import { CONTROLS, MODES, PLANES, ROUTES, clamp } from './config.js';
 
 function panel(ctx, x, y, w, h, r = 16) {
-  ctx.fillStyle = 'rgba(4,47,74,0.84)';
+  ctx.fillStyle = 'rgba(4,47,74,0.78)';
   ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
   ctx.strokeStyle = 'rgba(255,209,63,0.85)'; ctx.lineWidth = 2.5; ctx.stroke();
 }
@@ -107,34 +107,32 @@ export function drawHud(ctx, w, h, state, plane, mode) {
 }
 export function drawCoverChecklist(ctx, w, h, planeIdx, modeIdx) {
   // First-frame literal checklist: what the game contains, each item real and selectable.
-  const x = 16, y = h * 0.345, bw = 400;
-  panel(ctx, x, y, bw, 292, 20);
-  ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 21px Verdana';
-  ctx.fillText('✓ COMPLETE FLIGHT GAME', x + 22, y + 38);
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px Verdana';
+  const x = 16, y = h * 0.42, bw = 336;
+  panel(ctx, x, y, bw, 196, 18);
+  ctx.fillStyle = '#ffd23f'; ctx.font = 'bold 19px Verdana';
+  ctx.fillText('✓ COMPLETE FLIGHT GAME', x + 18, y + 32);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px Verdana';
   const rows = [
-    '✓ Chase + cockpit camera (C)',
-    '✓ 6 seaplanes — Q / E to choose',
-    '✓ 4 modes — keys 1 2 3 4',
-    '✓ 12 golden-ring routes',
-    '✓ Cargo drops · rescue · storms',
-    '✓ Runway 09 landing, fuel + hull',
+    '✓ Chase + cockpit (C) · 6 seaplanes',
+    '✓ 4 modes · 12 golden-ring routes',
+    '✓ Cargo · rescue · storm gates',
+    '✓ Runway 09 · fuel + hull decisions',
     '✓ ALT · SPD · HDG instruments lit',
   ];
-  rows.forEach((r, i) => ctx.fillText(r, x + 22, y + 72 + i * 28));
-  ctx.fillStyle = '#7bf1a8'; ctx.font = 'bold 17px Verdana';
-  ctx.fillText('▶ ' + PLANES[planeIdx].name + ' · ' + MODES[modeIdx].name, x + 22, y + 276);
+  rows.forEach((r, i) => ctx.fillText(r, x + 18, y + 60 + i * 24));
+  ctx.fillStyle = '#7bf1a8'; ctx.font = 'bold 16px Verdana';
+  ctx.fillText('▶ ' + PLANES[planeIdx].name + ' · ' + MODES[modeIdx].name, x + 18, y + 182);
 }
 export function drawTitle(ctx, w, h, planeIdx, modeIdx, time) {
   ctx.textAlign = 'center';
-  const cx = w * 0.565;
+  const cx = w * 0.555;
   ctx.fillStyle = 'rgba(4,47,74,0.9)';
-  ctx.font = '900 45px Verdana';
-  ctx.fillText('SOLSTICE SKYLINE', cx + 3, 122 + 3);
+  ctx.font = '900 36px Verdana';
+  ctx.fillText('SOLSTICE SKYLINE', cx + 3, 112 + 3);
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('SOLSTICE SKYLINE', cx, 122);
-  ctx.fillStyle = '#ff6b35'; ctx.font = 'bold 23px Verdana';
-  ctx.fillText('— ARCHIPELAGO AIR RESCUE —', cx, 154);
+  ctx.fillText('SOLSTICE SKYLINE', cx, 112);
+  ctx.fillStyle = '#ff6b35'; ctx.font = 'bold 20px Verdana';
+  ctx.fillText('— ARCHIPELAGO AIR RESCUE —', cx, 140);
   if (Math.sin(time * 3) > -0.35) {
     ctx.fillStyle = 'rgba(4,47,74,0.9)';
     ctx.beginPath(); ctx.roundRect(cx - 255, h - 152, 510, 44, 14); ctx.fill();

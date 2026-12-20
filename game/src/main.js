@@ -310,9 +310,9 @@ function draw() {
   if (state.camera === 'cockpit' && state.phase !== 'title') {
     drawCockpitFrame(ctx, W, H, plane, state.bank, state.time);
   } else {
-    const scale = clamp(Math.min(W, H * 1.7) / 1180, 0.55, 1.25);
-    const cx = state.phase === 'title' ? W * 0.60 : W / 2;
-    drawAircraft(ctx, cx, H * 0.72, scale, plane, state.bank, state.pitch, state.throttle, state.time, state.y < 130);
+    const scale = clamp(Math.min(W, H * 1.7) / 980, 0.62, 1.45);
+    const cx = state.phase === 'title' ? W * 0.62 : W / 2;
+    drawAircraft(ctx, cx, H * 0.70, scale, plane, state.bank, state.pitch, state.throttle, state.time, state.y < 130);
   }
   ctx.restore();
   drawHud(ctx, W, H, state, plane, mode);
